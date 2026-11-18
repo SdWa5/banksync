@@ -14,6 +14,7 @@ This fork `SdWa5/banksync` starts at upstream `vanyolai/dolibarr-banksync` commi
 
 - `TODO.md` with the fork's open work.
 - TODO: Thomann mails its invoices to mail@sdwa5.org.
+- TODO 8: settle an incoming membership fee from the queue.
 
 ## [1.4.0] - 2026-10-26
 
