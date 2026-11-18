@@ -32,3 +32,9 @@ Open work on this fork. Operating steps on erp.sdwa5.org, such as switching on a
 6. **Refresh `composer.lock`** (ca. 10 Minuten). `composer install` warns that the lock file is not up to date with
    `composer.json`, measured on 2026-10-26 with PHP 8.5.
 7. **Translate the fork's language keys into Hungarian** (ca. 1 Stunde). `langs/hu_HU` holds upstream's keys only.
+8. **(proposal) Settle an incoming membership fee from the queue** (ca. 2 Stunden). The queue has no member-fee
+   target, and core `POST /members/{id}/subscriptions` books no bank line (`api_members.class.php:731` passes
+   account 0). The first such fee was therefore booked on the member card and its
+   transaction ignored, which leaves `fk_bank` at 0. A target "membership fee" would take member, period and amount,
+   book through `Adherent::subscription()` and `subscriptionComplementaryActions()` on the transaction's bank
+   account, set `fk_bank` and the status `posted`, and get an endpoint in `class/api_banksync.class.php`.
