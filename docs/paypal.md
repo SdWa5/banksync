@@ -48,8 +48,8 @@ outgoing payment is the recipient, as measured against the live API on 2026-10-0
 
 A payment that a shop authorises first and captures later puts a hold on the balance. PayPal books it
 as a pending `T15xx` hold, and on capture as a `T1105` release of the hold plus the `T0006` payment, all
-three with their own amount. Measured on 2026-10-16, the capture of a Thomann order of 143.12 EUR moved
-the balance by exactly the payment, so only the payment is staged and the hold and its release are skipped.
+three with their own amount. The capture of a shop order moved the balance by exactly the
+payment, so only the payment is staged and the hold and its release are skipped.
 
 ### Payments in another currency
 

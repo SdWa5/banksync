@@ -315,7 +315,7 @@ final class BankSyncAutoPostPolicyTest extends TestCase
 
     public function testAConfirmedMatchStillWinsOverAPurchase(): void
     {
-        $decision = (new BankSyncAutoPostPolicy())->decide($this->tx(['transaction_code' => 'T0006', 'amount' => '-143.12']), [['target_type' => 'supplier_invoice', 'allocated_amount' => '143.12']], []);
+        $decision = (new BankSyncAutoPostPolicy())->decide($this->tx(['transaction_code' => 'T0006', 'amount' => '-49.90']), [['target_type' => 'supplier_invoice', 'allocated_amount' => '49.90']], []);
 
         self::assertSame(BankSyncAutoPostPolicy::ACTION_POST, $decision['action']);
         self::assertSame(BankSyncAutoPostPolicy::REASON_CONFIRMED_MATCH, $decision['reason']);
