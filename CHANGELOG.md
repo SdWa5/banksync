@@ -18,7 +18,7 @@ This fork `SdWa5/banksync` starts at upstream `vanyolai/dolibarr-banksync` commi
 
 ### Changed
 
-- `TODO.md`, `docs/`: descriptions shortened
+- `TODO.md`, `docs/`, docblocks: descriptions shortened
 - tests: invented example values
 
 ### Removed

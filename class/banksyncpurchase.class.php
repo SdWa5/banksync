@@ -12,8 +12,8 @@
 class BankSyncPurchase
 {
     /**
-     * PayPal event codes of a checkout at a merchant: `T0006` PayPal Checkout APIs (measured for
-     * Thomann and Elecbee) and `T0007` Website Payments Standard, both from PayPal's code reference.
+     * PayPal event codes of a checkout at a merchant: `T0006` PayPal Checkout APIs (measured) and
+     * `T0007` Website Payments Standard, both from PayPal's code reference.
      */
     public const CODES = ['T0006', 'T0007'];
 
