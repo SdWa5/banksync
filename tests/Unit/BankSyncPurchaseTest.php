@@ -25,16 +25,16 @@ final class BankSyncPurchaseTest extends TestCase
 
     public function testDefaultsUsePayPalsInvoiceId(): void
     {
-        $defaults = BankSyncPurchase::invoiceDefaults($this->tx(['raw_data' => json_encode(['transaction_info' => ['invoice_id' => 'capture-59968406']])]));
+        $defaults = BankSyncPurchase::invoiceDefaults($this->tx(['raw_data' => json_encode(['transaction_info' => ['invoice_id' => 'capture-12345678']])]));
 
-        self::assertSame(['ref_supplier' => 'capture-59968406', 'label' => 'Kabel', 'vat_rate' => 0.0], $defaults);
+        self::assertSame(['ref_supplier' => 'capture-12345678', 'label' => 'Kabel', 'vat_rate' => 0.0], $defaults);
     }
 
     public function testDefaultsFallBackToThePayPalTransactionId(): void
     {
         $defaults = BankSyncPurchase::invoiceDefaults($this->tx(['reference' => '']));
 
-        self::assertSame('PayPal 2D897223L17709259', $defaults['ref_supplier']);
+        self::assertSame('PayPal TEST4567890123456', $defaults['ref_supplier']);
         self::assertSame('Thomann GmbH', $defaults['label']);
     }
 
@@ -75,7 +75,7 @@ final class BankSyncPurchaseTest extends TestCase
     {
         return (object) ($override + [
             'provider' => 'paypal_api',
-            'external_transaction_id' => '2D897223L17709259',
+            'external_transaction_id' => 'TEST4567890123456',
             'booking_date' => '2026-10-16',
             'reference' => 'Kabel',
             'counterparty_name' => 'Thomann GmbH',
