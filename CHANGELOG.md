@@ -18,6 +18,7 @@ This fork `SdWa5/banksync` starts at upstream `vanyolai/dolibarr-banksync` commi
 
 ### Changed
 
+- TODO 2: `belege@` gets supplier mail only, through a routing rule.
 - `TODO.md`, `docs/`, docblocks: descriptions shortened
 - tests: invented example values
 

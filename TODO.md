@@ -14,7 +14,10 @@ Open work on this fork. Operating steps on erp.sdwa5.org, such as switching on a
 2. **Receive Belege by mail** (needs a decision on a mailbox). Dolibarr's email collector accepts module
    operations through the hook `doCollectImapOneCollector`, so a BankSync operation can put attachments into the
    Belege inbox. `mail@sdwa5.org` is a Google Group and cannot be read over IMAP, so a real mailbox or a service
-   account with OAuth is needed, for example a Workspace user such as `belege@` that is a member of the group.
+   account with OAuth is needed, for example a Workspace user such as `belege@`. It gets supplier mail only, not
+   all mail of the group, through a Gmail
+   [routing rule](https://knowledge.workspace.google.com/admin/gmail/advanced/add-gmail-routing-settings) that adds
+   it as a recipient for the suppliers' senders.
    Thomann mails its invoice PDF on its own ("Versandbenachrichtigung und Rechnung" to `mail@sdwa5.org`),
    so together with items 1 and 3 a Thomann purchase needs nobody.
    Invoices also arrive in other ways, so mail covers only part of them.
